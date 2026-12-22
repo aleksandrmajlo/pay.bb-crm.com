@@ -14,7 +14,7 @@
             {{ session('error') }}
         </div>
     @endif
-    <h1>{{__('billiard.billiards')}}</h1>
+    <h1 class="munder">{{__('billiard.billiards')}}</h1>
 
 
     <div class="row">
