@@ -4,7 +4,7 @@ You can remove it if you don't want to use jetstream.
 */
 
 import Vue from 'vue/dist/vue.js';
-
+console.log(Vue)
 require('./common');
 if(document.getElementById('app')){
   Vue.prototype.$LangFlag = ["ua", "pl", "tr", "ru", "by", "lv", "lt", "de", "kz"];
