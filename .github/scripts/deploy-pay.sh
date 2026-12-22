@@ -18,6 +18,7 @@ restore_snapshot() {
   rsync -a --checksum --no-perms --chmod=u=rwX,go=rX \
     --exclude='/.env' \
     --exclude='/.git' \
+    --exclude='/.github' \
     --exclude='/storage' \
     --exclude='/node_modules' \
     --exclude='/public/storage' \
@@ -124,6 +125,7 @@ STARTED=1
 rsync -a --no-perms --chmod=u=rwX,go=rX \
   --exclude='/.env' \
   --exclude='/.git' \
+    --exclude='/.github' \
   --exclude='/.htaccess' \
   --exclude='/storage' \
   --exclude='/node_modules' \

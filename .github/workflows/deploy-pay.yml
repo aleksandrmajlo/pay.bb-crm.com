@@ -103,7 +103,11 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"
 
-          git archive --format=tar HEAD | ssh \
+          ARCHIVE="$RUNNER_TEMP/pay-deploy.tar"
+          git archive --format=tar HEAD > "$ARCHIVE"
+          tar --append --file="$ARCHIVE" .github/scripts/deploy-pay.sh
+
+          ssh \
             -i "$HOME/.ssh/deploy_key" \
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
@@ -118,4 +122,4 @@ jobs:
 
               tar -xf - -C "$STAGE"
               bash "$STAGE/.github/scripts/deploy-pay.sh" "$STAGE"
-            '
+            ' < "$ARCHIVE"
